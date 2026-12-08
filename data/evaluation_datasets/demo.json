@@ -1,0 +1,684 @@
+{
+ "name": "Demonstration corpus v1",
+ "description": "27 questions (5 unanswerable) and 9 labelled documents over the synthetic corpus. The corpus and the extraction rules were written by the same author, so extraction scores are in-sample and do not estimate performance on real permits.",
+ "items": [
+  {
+   "id": "q01",
+   "kind": "retrieval",
+   "question": "Which plants were allowed to make more product than before?",
+   "category": "CAPACITY_INCREASE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "3.1 Production Capacity - Process Unit A"
+    },
+    {
+     "document": "ridgeway-expansion-impact-assessment-2026.pdf",
+     "heading": "2.2 Capacity"
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "kind": "retrieval",
+   "question": "Where is permitted output being cut back?",
+   "category": "CAPACITY_DECREASE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "ardmore-cement-capacity-reduction-2026.pdf",
+     "heading": "2.1 Clinker Production"
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "kind": "retrieval",
+   "question": "Is anyone building a brand-new plant?",
+   "category": "NEW_FACILITY",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "tessaly-battery-construction-permit-2026.pdf",
+     "heading": "1.2 Site"
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "kind": "retrieval",
+   "question": "Which companies are entering a market for the first time?",
+   "category": "NEW_MARKET_PARTICIPANT",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "tessaly-battery-construction-permit-2026.pdf",
+     "heading": "1.1 Applicant"
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "kind": "retrieval",
+   "question": "Which operators had their authorization pulled?",
+   "category": "PERMIT_REVOKED",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "corvane-hazardous-waste-suspension-2026.pdf",
+     "heading": "3. Suspension"
+    }
+   ]
+  },
+  {
+   "id": "q06",
+   "kind": "retrieval",
+   "question": "What new products can facilities now make?",
+   "category": "PRODUCT_SCOPE_CHANGE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "3.2 Product Changes"
+    }
+   ]
+  },
+  {
+   "id": "q07",
+   "kind": "retrieval",
+   "question": "How have air pollution caps changed?",
+   "category": "EMISSION_LIMIT_CHANGE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "3.3 Emission Limits"
+    },
+    {
+     "document": "ardmore-cement-capacity-reduction-2026.pdf",
+     "heading": "2.2 Emission Limits"
+    }
+   ]
+  },
+  {
+   "id": "q08",
+   "kind": "retrieval",
+   "question": "Which wastewater limits got stricter?",
+   "category": "DISCHARGE_LIMIT_CHANGE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "brackwater-discharge-permit-2026.pdf",
+     "heading": "2.1 Outfall 001"
+    }
+   ]
+  },
+  {
+   "id": "q09",
+   "kind": "retrieval",
+   "question": "Who has broken the terms of a permit?",
+   "category": "COMPLIANCE_VIOLATION",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "brackwater-consent-order-2026.pdf",
+     "heading": "2.1 Copper Exceedances"
+    },
+    {
+     "document": "brackwater-consent-order-2026.pdf",
+     "heading": "2.2 Late Submittal"
+    },
+    {
+     "document": "corvane-hazardous-waste-suspension-2026.pdf",
+     "heading": "2. Inspection Findings"
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "kind": "retrieval",
+   "question": "What fines have regulators imposed?",
+   "category": "ENFORCEMENT_ACTION",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "brackwater-consent-order-2026.pdf",
+     "heading": "3.1 Civil Penalty"
+    },
+    {
+     "document": "brackwater-consent-order-2026.pdf",
+     "heading": "1. Parties"
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "kind": "retrieval",
+   "question": "What new monitoring or reporting duties apply?",
+   "category": "REGULATORY_OBLIGATION_CHANGE",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "4.1 Monitoring"
+    },
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "4.2 Reporting"
+    },
+    {
+     "document": "brackwater-discharge-permit-2026.pdf",
+     "heading": "3. Monitoring Requirements"
+    },
+    {
+     "document": "brackwater-discharge-permit-2026.pdf",
+     "heading": "4. Compliance Schedule"
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "kind": "retrieval",
+   "question": "Which sites plan to add production lines?",
+   "category": "FACILITY_EXPANSION",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "ridgeway-expansion-impact-assessment-2026.pdf",
+     "heading": "2.1 Facility Expansion"
+    },
+    {
+     "document": "ridgeway-expansion-impact-assessment-2026.pdf",
+     "heading": "1. Executive Summary"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "kind": "retrieval",
+   "question": "Which existing permits were modified?",
+   "category": "PERMIT_AMENDED",
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "1. Facility Overview"
+    },
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "Air Quality Permit Amendment AQ-2217-01"
+    },
+    {
+     "document": "ardmore-cement-capacity-reduction-2026.pdf",
+     "heading": "Air Permit Modification AP-5102-M4"
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "kind": "retrieval",
+   "question": "What is the daily maximum copper concentration allowed at Outfall 001?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "brackwater-discharge-permit-2026.pdf",
+     "heading": "2.1 Outfall 001"
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "kind": "retrieval",
+   "question": "How many drums of spent solvent did inspectors find outside containment?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "corvane-hazardous-waste-suspension-2026.pdf",
+     "heading": "2. Inspection Findings"
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "kind": "retrieval",
+   "question": "When must the continuous NOx monitor be installed on stack S-1?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-amendment-2026.pdf",
+     "heading": "4.1 Monitoring"
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "kind": "retrieval",
+   "question": "How much polypropylene did Process Unit A actually produce in 2025?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-compliance-report-2025.docx",
+     "heading": "2. Production"
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "kind": "retrieval",
+   "question": "How much cathode active material will the calcination unit produce?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "tessaly-battery-construction-permit-2026.pdf",
+     "heading": "2.2 Process Unit 2 - Calcination"
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "kind": "retrieval",
+   "question": "What happens if Tessaly does not start construction in time?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "tessaly-battery-construction-permit-2026.pdf",
+     "heading": "4. Conditions of Approval"
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "kind": "retrieval",
+   "question": "Why was the Ardmore clinker limit lowered?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "ardmore-cement-capacity-reduction-2026.pdf",
+     "heading": "2.1 Clinker Production"
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "kind": "retrieval",
+   "question": "How much additional cooling water would Ridgeway withdraw?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "ridgeway-expansion-impact-assessment-2026.pdf",
+     "heading": "3.2 Water Resources"
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "kind": "retrieval",
+   "question": "How long must Port Linden keep oxidizer temperature records?",
+   "category": null,
+   "answerable": true,
+   "relevant": [
+    {
+     "document": "port-linden-air-permit-2024.pdf",
+     "heading": "4.1 Monitoring"
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "kind": "retrieval",
+   "question": "What is the stock price of Tessaly Battery Materials?",
+   "category": null,
+   "answerable": false,
+   "relevant": []
+  },
+  {
+   "id": "q24",
+   "kind": "retrieval",
+   "question": "Who is the chief executive of Corvane Chemical?",
+   "category": null,
+   "answerable": false,
+   "relevant": []
+  },
+  {
+   "id": "q25",
+   "kind": "retrieval",
+   "question": "What are the tritium limits for nuclear power reactors?",
+   "category": null,
+   "answerable": false,
+   "relevant": []
+  },
+  {
+   "id": "q26",
+   "kind": "retrieval",
+   "question": "How many employees work at the Ardmore Cement Plant?",
+   "category": null,
+   "answerable": false,
+   "relevant": []
+  },
+  {
+   "id": "q27",
+   "kind": "retrieval",
+   "question": "What is the recipe for sourdough bread?",
+   "category": null,
+   "answerable": false,
+   "relevant": []
+  },
+  {
+   "id": "x01",
+   "kind": "extraction",
+   "document": "port-linden-air-permit-2024.pdf",
+   "signals": [
+    {
+     "type": "PERMIT_ISSUED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    }
+   ]
+  },
+  {
+   "id": "x02",
+   "kind": "extraction",
+   "document": "port-linden-air-permit-amendment-2026.pdf",
+   "signals": [
+    {
+     "type": "CAPACITY_INCREASE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "previous_value": "85,000",
+      "new_value": "120,000",
+      "unit": "tons per year",
+      "process_unit": "Process Unit A",
+      "product": "polypropylene resin"
+     }
+    },
+    {
+     "type": "PRODUCT_SCOPE_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "process_unit": "Process Unit A",
+      "product": "ethylene-propylene random copolymer"
+     }
+    },
+    {
+     "type": "EMISSION_LIMIT_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "previous_value": "42.0",
+      "new_value": "38.5",
+      "unit": "tons per year"
+     }
+    },
+    {
+     "type": "EMISSION_LIMIT_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "previous_value": "61.0",
+      "new_value": "74.0",
+      "unit": "tons per year"
+     }
+    },
+    {
+     "type": "PERMIT_AMENDED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "REGULATORY_OBLIGATION_CHANGE",
+     "pages": [
+      3
+     ],
+     "fields": {
+      "deadline": "2027-03-31"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x03",
+   "kind": "extraction",
+   "document": "brackwater-discharge-permit-2026.pdf",
+   "signals": [
+    {
+     "type": "PERMIT_ISSUED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "PERMIT_AMENDED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "DISCHARGE_LIMIT_CHANGE",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "previous_value": "1.3",
+      "new_value": "0.9",
+      "unit": "mg/L",
+      "process_unit": "Outfall 001"
+     }
+    },
+    {
+     "type": "DISCHARGE_LIMIT_CHANGE",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "previous_value": "45",
+      "new_value": "30",
+      "unit": "mg/L",
+      "process_unit": "Outfall 001"
+     }
+    },
+    {
+     "type": "REGULATORY_OBLIGATION_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "deadline": "2026-06-30"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x04",
+   "kind": "extraction",
+   "document": "brackwater-consent-order-2026.pdf",
+   "signals": [
+    {
+     "type": "COMPLIANCE_VIOLATION",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "process_unit": "Outfall 001"
+     }
+    },
+    {
+     "type": "ENFORCEMENT_ACTION",
+     "pages": [
+      1,
+      2
+     ],
+     "fields": {
+      "new_value": "148,500",
+      "unit": "USD"
+     }
+    },
+    {
+     "type": "REGULATORY_OBLIGATION_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "deadline": "2027-02-28"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x05",
+   "kind": "extraction",
+   "document": "tessaly-battery-construction-permit-2026.pdf",
+   "signals": [
+    {
+     "type": "NEW_FACILITY",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "NEW_MARKET_PARTICIPANT",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "PERMIT_ISSUED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    }
+   ]
+  },
+  {
+   "id": "x06",
+   "kind": "extraction",
+   "document": "corvane-hazardous-waste-suspension-2026.pdf",
+   "signals": [
+    {
+     "type": "PERMIT_REVOKED",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "effective_date": "2026-11-05"
+     }
+    },
+    {
+     "type": "COMPLIANCE_VIOLATION",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "REGULATORY_OBLIGATION_CHANGE",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "deadline": "2027-01-10"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x07",
+   "kind": "extraction",
+   "document": "ardmore-cement-capacity-reduction-2026.pdf",
+   "signals": [
+    {
+     "type": "CAPACITY_DECREASE",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "previous_value": "1,100,000",
+      "new_value": "640,000",
+      "unit": "tons per year"
+     }
+    },
+    {
+     "type": "EMISSION_LIMIT_CHANGE",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "previous_value": "890",
+      "new_value": "510",
+      "unit": "tons per year"
+     }
+    },
+    {
+     "type": "PERMIT_AMENDED",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    }
+   ]
+  },
+  {
+   "id": "x08",
+   "kind": "extraction",
+   "document": "ridgeway-expansion-impact-assessment-2026.pdf",
+   "signals": [
+    {
+     "type": "FACILITY_EXPANSION",
+     "pages": [
+      1
+     ],
+     "fields": {}
+    },
+    {
+     "type": "CAPACITY_INCREASE",
+     "pages": [
+      1
+     ],
+     "fields": {
+      "previous_value": "30,000",
+      "new_value": "48,000",
+      "unit": "tons per year"
+     }
+    },
+    {
+     "type": "OTHER_RELEVANT_EVENT",
+     "pages": [
+      2
+     ],
+     "fields": {
+      "deadline": "2027-01-29"
+     }
+    }
+   ]
+  },
+  {
+   "id": "x09",
+   "kind": "extraction",
+   "document": "port-linden-compliance-report-2025.docx",
+   "signals": []
+  }
+ ]
+}

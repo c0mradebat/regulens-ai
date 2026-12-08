@@ -1,0 +1,211 @@
+# Default signal taxonomy. Seeded as version 1; edits made in Settings create new versions.
+#
+# Retrieval vocabulary: terms (weight 3), synonyms (2), related_terms (1), retrieval_keywords (1).
+#   Plain phrases. A trailing * matches any word ending. A node needs at least one term or synonym.
+# sections: node types (see app/parsing/tree.py) that receive a score bonus.
+# extraction: used by the local rule extractor.
+#   mode value_change: subject regex + "from X to Y" wording or previous/new table columns
+#   mode event: trigger regexes evaluated per sentence
+#   exclude: regexes that disqualify a sentence (negation, boilerplate)
+# impact: 0-100 baselines for the scoring engine. Demonstration heuristics, not regulatory standards.
+name: Environmental regulatory signals
+hypothetical: '\b(would|could|if approved|proposes?|proposed|draft|under consideration)\b'
+categories:
+  - id: CAPACITY_INCREASE
+    label: Capacity increase
+    description: Permitted production capacity or throughput rises.
+    terms: ["production capacity", "permitted capacity", "capacity is increas*", "throughput limit"]
+    synonyms: ["production rate", "maximum rate", "capacity increase", "increase in throughput", "uprat*"]
+    related_terms: ["tons per year", "throughput", "debottleneck*", "output"]
+    retrieval_keywords: ["increase*", "capacity"]
+    sections: [modification, operations]
+    fields: [process_unit, product, previous_value, new_value, unit, effective_date]
+    extraction: {mode: value_change, direction: increase, subject: '\b(capacity|throughput|production (rate|limit))\b'}
+    impact: {commercial: 80, severity: 35}
+    commercial: A higher permitted ceiling may allow more supply to reach the market, subject to the operator's actual investment and ramp-up.
+    compliance: Associated emission, monitoring and recordkeeping conditions may change with the new ceiling.
+  - id: CAPACITY_DECREASE
+    label: Capacity decrease
+    description: Permitted production capacity or throughput falls.
+    terms: ["production capacity", "permitted capacity", "capacity is reduc*", "capacity is decreas*"]
+    synonyms: ["production rate", "reduction in throughput", "permanent retirement", "permanently shut down"]
+    related_terms: ["tons per year", "throughput", "idl*", "retire*", "curtail*"]
+    retrieval_keywords: ["reduc*", "decreas*", "capacity"]
+    sections: [modification, operations]
+    fields: [process_unit, product, previous_value, new_value, unit, effective_date]
+    extraction: {mode: value_change, direction: decrease, subject: '\b(capacity|throughput|production (rate|limit))\b'}
+    impact: {commercial: 80, severity: 35}
+    commercial: A lower permitted ceiling may reduce available supply and could shift volume to competing producers.
+    compliance: Retired units may still carry closure or recordkeeping conditions.
+  - id: NEW_FACILITY
+    label: New facility
+    description: A new industrial facility is approved or announced.
+    terms: ["new facility", "permit to construct", "greenfield"]
+    synonyms: ["construct a new", "newly constructed facility", "initial construction"]
+    related_terms: ["applicant", "site", "commence construction"]
+    retrieval_keywords: ["construction", "startup"]
+    sections: [facility, modification, authorization]
+    fields: [facility_name, company_name, product, effective_date]
+    extraction: {mode: event, triggers: ['\b(construct|build|establish)\w*\s+a\s+new\s+(\w+\s+){0,3}(facility|plant)\b', '\bgreenfield site\b']}
+    impact: {commercial: 85, severity: 35, scale: 80}
+    commercial: A new plant may add competing capacity and demand for equipment, feedstock and services.
+    compliance: Construction permits usually carry start-of-construction and performance-test deadlines.
+  - id: NEW_MARKET_PARTICIPANT
+    label: New market participant
+    description: A company enters an industry or jurisdiction for the first time.
+    terms: ["newly formed company", "new entrant", "has not previously operated", "market entry"]
+    synonyms: ["first facility", "newly established company", "initial entry"]
+    related_terms: ["applicant", "subsidiary", "joint venture"]
+    retrieval_keywords: ["newly"]
+    sections: [facility]
+    fields: [company_name, jurisdiction]
+    extraction: {mode: event, triggers: ['\bnewly (formed|established|incorporated) (company|entity|corporation)\b', '\bhas not previously operated\b', '\bnew entrant\b']}
+    impact: {commercial: 75, severity: 15, scale: 55}
+    commercial: A company without prior local operations may change competitive dynamics or open a supplier relationship.
+    compliance: The operator has no local compliance history to evaluate.
+  - id: PERMIT_ISSUED
+    label: Permit issued
+    description: A new or renewed permit is granted.
+    terms: ["hereby issues", "permit is issued", "hereby granted", "renewed permit"]
+    synonyms: ["permit to construct", "issuance of permit", "approval is granted"]
+    related_terms: ["permittee", "authorization"]
+    retrieval_keywords: ["issued", "effective date"]
+    sections: [facility, authorization]
+    fields: [permit_number, agency, effective_date]
+    extraction: {mode: event, triggers: ['\bhereby (issues?|grants?|approves?)\b', '\bpermit is (hereby )?(issued|granted|renewed)\b']}
+    impact: {commercial: 45, severity: 30, scale: 35}
+    commercial: The permit provides regulatory authorization for the activities it describes.
+    compliance: Permit conditions become enforceable on the effective date.
+  - id: PERMIT_AMENDED
+    label: Permit amended
+    description: An existing permit is modified or replaced.
+    terms: ["amends", "permit amendment", "permit modification", "replaces permit"]
+    synonyms: ["hereby amended", "hereby modified", "revised permit", "this action amends"]
+    related_terms: ["amendment", "modification", "supersede*"]
+    retrieval_keywords: ["amend*", "revis*"]
+    sections: [facility, modification]
+    fields: [permit_number, effective_date]
+    extraction: {mode: event, triggers: ['\b(this action|amendment|order|permit)\b[^.]{0,40}\bamends\b', '\bis hereby (amended|modified)\b', '\breplaces permit\b']}
+    impact: {commercial: 40, severity: 40, scale: 35}
+    commercial: Operating boundaries for the facility have changed.
+    compliance: Procedures should be checked against the amended conditions.
+  - id: PERMIT_REVOKED
+    label: Permit suspended or revoked
+    description: Authorization to operate is suspended, revoked or terminated.
+    terms: ["hereby suspended", "hereby revoked", "permit suspension", "permit revocation", "hereby terminated"]
+    synonyms: ["suspension of permit", "authorization is withdrawn", "shall not accept", "cease operations"]
+    related_terms: ["reinstatement", "suspend*", "revoke*"]
+    retrieval_keywords: ["suspension", "revocation"]
+    sections: [enforcement]
+    fields: [permit_number, effective_date]
+    extraction: {mode: event, triggers: ['\b(is|are) hereby (suspended|revoked|terminated)\b', '\bshall cease operations\b'], exclude: ['\bmay\b', '\bif\b', '\bgrounds for\b']}
+    impact: {commercial: 85, severity: 95, scale: 85}
+    commercial: Loss of authorization may interrupt service and redirect customers to alternative providers.
+    compliance: Operating under a suspended permit may expose the operator to further enforcement.
+  - id: PRODUCT_SCOPE_CHANGE
+    label: Product scope change
+    description: The products or activities a facility may conduct change.
+    terms: ["authorized to begin production", "product change*", "authorized to manufacture", "new product"]
+    synonyms: ["begin production of", "additional product", "discontinue production", "no longer manufacture"]
+    related_terms: ["product", "grade", "formulation"]
+    retrieval_keywords: ["production of"]
+    sections: [modification]
+    fields: [process_unit, product, effective_date]
+    extraction: {mode: event, triggers: ['\b(authorized|permitted|approved) to (begin|commence|start)?\s*(the )?(production|manufactur)\w*', '\b(discontinue|cease)s? (the )?(production|manufacture) of\b']}
+    impact: {commercial: 70, severity: 30, scale: 50}
+    commercial: A changed product slate may place the operator in adjacent markets.
+    compliance: New products can bring different emission profiles and material-handling duties.
+  - id: EMISSION_LIMIT_CHANGE
+    label: Emission limit change
+    description: An air emission limit is tightened or relaxed.
+    terms: ["emission limit*", "emissions limit*"]
+    synonyms: ["sulfur dioxide limit", "nitrogen oxides", "volatile organic compounds", "particulate matter", "NOx", "VOC", "SO2", "PM10", "PM2.5"]
+    related_terms: ["pollutant", "stack", "tons per year"]
+    retrieval_keywords: ["limit", "revised limit", "facility-wide"]
+    sections: [limits, modification]
+    fields: [product, previous_value, new_value, unit, effective_date]
+    extraction: {mode: value_change, direction: any, subject: '\b(nitrogen oxides|NOx|volatile organic|VOC|particulate matter|PM10|PM2\.5|sulfur dioxide|SO2|carbon monoxide|hazardous air pollutants?|nickel compounds)\b'}
+    impact: {commercial: 40, severity: 55}
+    commercial: Changed limits may affect operating flexibility or control-equipment investment.
+    compliance: Monitoring and reporting thresholds should reflect the revised limits.
+  - id: DISCHARGE_LIMIT_CHANGE
+    label: Discharge limit change
+    description: A water discharge limit is tightened or relaxed.
+    terms: ["effluent limit*", "discharge limit*", "copper limit"]
+    synonyms: ["total suspended solids", "total copper", "biochemical oxygen demand", "outfall", "oil and grease"]
+    related_terms: ["wastewater", "mg/L", "daily maximum"]
+    retrieval_keywords: ["limit", "effluent"]
+    sections: [limits]
+    fields: [process_unit, previous_value, new_value, unit, effective_date]
+    extraction: {mode: value_change, direction: any, subject: '\b(copper|zinc|lead|total suspended solids|TSS|BOD|biochemical oxygen|ammonia|phosphorus|oil and grease|chromium)\b'}
+    impact: {commercial: 40, severity: 60}
+    commercial: Tighter discharge limits may require treatment upgrades.
+    compliance: Sampling and exceedance thresholds should reflect the revised limits.
+  - id: COMPLIANCE_VIOLATION
+    label: Compliance violation
+    description: A documented exceedance or failure to meet a requirement.
+    terms: ["exceeded", "in violation of", "failed to", "findings of violation"]
+    synonyms: ["exceedance*", "noncompliance", "non-compliance", "violated"]
+    related_terms: ["violation*", "inspection", "observed"]
+    retrieval_keywords: ["respondent"]
+    sections: [enforcement, compliance]
+    fields: [facility_name, permit_number]
+    extraction:
+      mode: event
+      triggers: ['\bexceeded\b', '\bin violation of\b', '\bfailed to (submit|maintain|comply|monitor|report|install|operate|meet|obtain)\b', '\bviolated\b']
+      exclude: ['\bno (violations?|exceedances?)\b', '\b(not|never) (exceeded|violated)\b', '\bif\b', '\bany (failure|violation)\b', '\bconstitutes?\b', '\bmay be\b', '\bshall not\b']
+    impact: {commercial: 40, severity: 75, scale: 50}
+    commercial: Documented violations may affect counterparties' risk assessments.
+    compliance: Repeat findings may influence future enforcement decisions.
+  - id: ENFORCEMENT_ACTION
+    label: Enforcement action
+    description: A penalty, order or formal notice is imposed.
+    terms: ["civil penalty", "consent order", "notice of violation", "administrative order"]
+    synonyms: ["administrative consent order", "compliance order", "cease and desist", "stipulated penalty"]
+    related_terms: ["penalty", "respondent", "order"]
+    retrieval_keywords: ["shall pay"]
+    sections: [enforcement]
+    fields: [new_value, unit, effective_date, deadline]
+    extraction: {mode: event, triggers: ['\bshall pay a (civil )?penalty\b', '\bconsent order is entered\b', '\bnotice of violation (was|is) (hereby )?issued\b', '\bhereby assess(es|ed)\b'], exclude: ['\bnothing in this\b', '\bif\b']}
+    impact: {commercial: 45, severity: 85, scale: 55}
+    commercial: Penalties and corrective work may add direct cost.
+    compliance: Ordered actions are enforceable on the stated schedule.
+  - id: REGULATORY_OBLIGATION_CHANGE
+    label: Obligation change
+    description: A monitoring, reporting or operating duty is added or changed.
+    terms: ["shall now", "instead of", "prior permit required", "shall install", "final rule"]
+    synonyms: ["new requirement", "compliance schedule", "no later than", "amending the regulations"]
+    related_terms: ["monitoring", "reporting", "sampling", "quarterly"]
+    retrieval_keywords: ["shall submit"]
+    sections: [conditions, compliance, enforcement]
+    fields: [deadline, effective_date]
+    extraction: {mode: event, triggers: ['\bshall now\b', '\bthe prior permit required\b', '\bshall (install|complete installation|submit)\b[^.]*\b(no later than|by)\b', '\bthis final rule (amends|revises|establishes)\b'], exclude: ['\bfailed to\b']}
+    impact: {commercial: 25, severity: 55, scale: 35}
+    commercial: New duties may require monitoring equipment or staff time.
+    compliance: Compliance calendars should include the new duty.
+  - id: FACILITY_EXPANSION
+    label: Facility expansion
+    description: An existing facility adds equipment, lines or footprint.
+    terms: ["facility expansion", "new production line", "proposed expansion", "expansion of the"]
+    synonyms: ["additional line", "second train", "would add a"]
+    related_terms: ["expand*", "footprint", "uprated"]
+    retrieval_keywords: ["expansion"]
+    sections: [modification]
+    fields: [process_unit, product, effective_date]
+    extraction: {mode: event, triggers: ['\bexpansion (of|would add)\b', '\b(add|install|construct)s? a (new|second|third) (production )?(line|train|reactor)\b']}
+    impact: {commercial: 75, severity: 30, scale: 60}
+    commercial: Physical expansion may signal future supply growth.
+    compliance: Expansion may trigger new-source review or permit modification.
+  - id: OTHER_RELEVANT_EVENT
+    label: Other relevant event
+    description: A material development that does not fit another category.
+    terms: ["public comment", "public hearing", "change of ownership"]
+    synonyms: ["comment period", "transfer of ownership"]
+    related_terms: ["notice", "hearing"]
+    retrieval_keywords: []
+    sections: []
+    fields: [deadline]
+    extraction: {mode: event, triggers: ['\bcomments must be (received|submitted)\b', '\bpublic hearing will be held\b', '\bownership (is|was|has been) transferred\b']}
+    impact: {commercial: 25, severity: 20, scale: 20}
+    commercial: The development may merit monitoring.
+    compliance: No direct duty identified by the rule extractor.

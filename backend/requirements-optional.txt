@@ -1,0 +1,3 @@
+# Heavyweight integrations. Each one is detected at runtime when installed.
+docling>=2.10      # structured parser (pulls in PyTorch); enable with PARSER=docling
+langfuse>=3        # LLM trace export; enable with LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY
